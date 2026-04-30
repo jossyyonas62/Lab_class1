@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Registration</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #eef2f3;
+            font-family: Arial, sans-serif;
+        }
+
+        .reg-box {
+            width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #28a745;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1f7e32;
+        }
+
+        .error {
+            color: red;
+            text-align: center;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+            display: none;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="reg-box">
+        <h2>Student Registration</h2>
+
+        <p id="error" class="error">All fields are required!</p>
+        <p id="success" class="success">Registration Successful!</p>
+
+        <input type="text" id="fname" placeholder="First Name" required>
+        <input type="text" id="lname" placeholder="Last Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <input type="number" id="phone" placeholder="Phone Number (09…)" required>
+
+        <!-- Country as text input -->
+        <input type="text" id="country" placeholder="Enter your Country" required>
+
+        <button onclick="register()">Register</button>
+    </div>
+
+    <script>
+        function register() {
+            let fname = document.getElementById("fname").value;
+            let lname = document.getElementById("lname").value;
+            let email = document.getElementById("email").value;
+            let pass = document.getElementById("password").value;
+            let phone = document.getElementById("phone").value;
+            let country = document.getElementById("country").value;
+
+            if (fname === "" || lname === "" || email === "" || pass === "" || phone === "" || country === "") {
+                document.getElementById("error").style.display = "block";
+                document.getElementById("success").style.display = "none";
+            } else {
+                document.getElementById("error").style.display = "none";
+                document.getElementById("success").style.display = "block";
+
+                // Save user data temporarily (simulated database)
+                localStorage.setItem("studentEmail", email);
+                localStorage.setItem("studentPass", pass);
+
+                // Redirect to login page
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 2000);
+            }
+        }
+    </script>
+
+</body>
+</html>
